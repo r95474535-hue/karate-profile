@@ -1,5 +1,6 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+    // Навигация между разделами
     const buttons = document.querySelectorAll(".navigation button");
     const pages = document.querySelectorAll(".page");
 
@@ -24,26 +25,70 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
+    // Сохранение результатов
     const saveButton = document.getElementById("saveResult");
+    const resultsContainer = document.getElementById("savedResults");
 
-    saveButton.addEventListener("click", () => {
-        const name = document.getElementById("eventName").value.trim();
-        const place = document.getElementById("eventPlace").value.trim();
-        const result = document.getElementById("eventResult").value;
+    const STORAGE_KEY = "karateProfileResults";
 
-        if (!name || !place) {
-            alert("Заполни название и место проведения.");
-            return;
+    function getResults() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            const results = saved ? JSON.parse(saved) : [];
+            return Array.isArray(results) ? results : [];
+        } catch (error) {
+            console.error("Ошибка чтения результатов:", error);
+            return [];
         }
+    }
 
-        const item = document.createElement("p");
-        item.textContent = `${result}: ${name}, ${place}`;
+    function renderResults() {
+        const results = getResults();
+        resultsContainer.innerHTML = "";
 
-        document.getElementById("savedResults").appendChild(item);
+        results.forEach((result) => {
+            const item = document.createElement("p");
+            item.textContent = `${result.result}: ${result.name}, ${result.place}`;
+            resultsContainer.appendChild(item);
+        });
+    }
 
-        document.getElementById("eventName").value = "";
-        document.getElementById("eventPlace").value = "";
+    if (saveButton && resultsContainer) {
+        // Показываем ранее сохранённые результаты
+        renderResults();
 
-        alert("Результат добавлен!");
-    });
+        saveButton.addEventListener("click", () => {
+            const name = document.getElementById("eventName").value.trim();
+            const place = document.getElementById("eventPlace").value.trim();
+            const result = document.getElementById("eventResult").value;
+
+            if (!name || !place) {
+                alert("Заполни название и место проведения.");
+                return;
+            }
+
+            const results = getResults();
+
+            results.push({
+                name: name,
+                place: place,
+                result: result
+            });
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(results));
+            } catch (error) {
+                alert("Не удалось сохранить результат в браузере.");
+                console.error(error);
+                return;
+            }
+
+            renderResults();
+
+            document.getElementById("eventName").value = "";
+            document.getElementById("eventPlace").value = "";
+
+            alert("Результат успешно сохранён!");
+        });
+    }
 });
