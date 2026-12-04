@@ -1,0 +1,366 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #0b0b0d;
+    --card: #171719;
+    --gold: #d6ad52;
+    --text: #ffffff;
+    --muted: #929292;
+    --border: #292929;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Montserrat', Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.header {
+    text-align: center;
+    padding: 35px 20px 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 9px;
+}
+
+.container {
+    width: min(100% - 32px, 1050px);
+    margin: 35px auto;
+}
+
+.navigation {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.navigation button,
+#saveResult {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 15px 8px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.navigation button.active,
+.navigation button:hover,
+#saveResult {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #111;
+}
+
+.page {
+    display: none;
+}
+
+.page.active-page {
+    display: block;
+}
+
+/* ПРОФИЛЬ */
+
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 28px;
+    background: linear-gradient(135deg, #202023, #101012);
+    border: 1px solid #393329;
+    border-radius: 22px;
+}
+
+.photo-placeholder {
+    width: 300px;
+    height: 380px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    background: #171719;
+}
+
+.photo-placeholder img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.profile-info h1 {
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.3;
+    margin-bottom: 14px;
+}
+
+.style-name {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.belt {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 11px 15px;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.athlete-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.athlete-tags span {
+    padding: 10px 12px;
+    border: 1px solid #49402d;
+    border-radius: 8px;
+    color: var(--gold);
+    font-size: 11px;
+}
+
+/* СТАТИСТИКА */
+
+.stats {
+    margin-top: 35px;
+}
+
+.stats h2,
+.page h2 {
+    font-size: 19px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.stats h2 span {
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.detail-card,
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 15px;
+}
+
+.detail-card {
+    margin-top: 14px;
+}
+
+.detail-card p {
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 8px;
+    color: var(--gold);
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* ПРИЗОВЫЕ МЕСТА */
+
+.results-card .place-title {
+    margin-top: 25px;
+    margin-bottom: 18px;
+    padding: 13px 15px;
+    border-radius: 8px;
+    background: #222;
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.results-card .place-title.gold {
+    color: #e7bd55;
+    background: rgba(231, 189, 85, 0.10);
+    border-left: 4px solid #e7bd55;
+}
+
+.results-card .place-title.silver {
+    color: #c8cbd1;
+    background: rgba(200, 203, 209, 0.10);
+    border-left: 4px solid #c8cbd1;
+}
+
+.results-card .place-title.bronze {
+    color: #cd8b55;
+    background: rgba(205, 139, 85, 0.10);
+    border-left: 4px solid #cd8b55;
+}
+
+/* ЦВЕТА НАЗВАНИЙ СОРЕВНОВАНИЙ */
+
+.results-card .result {
+    padding: 10px 12px;
+    margin: 7px 0;
+    border-radius: 7px;
+    background: #202023;
+    font-weight: 600;
+}
+
+.results-card .gold-text {
+    color: #e7bd55;
+    border-left: 3px solid #e7bd55;
+}
+
+.results-card .silver-text {
+    color: #c8cbd1;
+    border-left: 3px solid #c8cbd1;
+}
+
+.results-card .bronze-text {
+    color: #cd8b55;
+    border-left: 3px solid #cd8b55;
+}
+
+/* ЦВЕТА МЕДАЛЕЙ */
+
+.medal-gold strong {
+    color: #e7bd55;
+}
+
+.medal-silver strong {
+    color: #c8cbd1;
+}
+
+.medal-bronze strong {
+    color: #cd8b55;
+}
+
+/* ФОРМА */
+
+.page h3 {
+    color: var(--gold);
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #101012;
+    color: white;
+    font-family: inherit;
+}
+
+#saveResult {
+    margin-top: 20px;
+    width: 100%;
+    font-weight: 700;
+}
+
+#savedResults p {
+    color: var(--text);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #666;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
+@media (max-width: 700px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .photo-placeholder {
+        width: min(100%, 300px);
+        height: 380px;
+    }
+
+    .athlete-tags {
+        justify-content: center;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navigation {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

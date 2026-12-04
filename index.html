@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101010">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <title>KARATE PROFILE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">KARATE <span>PROFILE</span></div>
+    <div class="subtitle">PERSONAL ATHLETE PROFILE</div>
+</header>
+
+<main class="container">
+
+    <nav class="navigation">
+        <button class="active" data-page="profile">Профиль</button>
+        <button data-page="achievements">Достижения</button>
+        <button data-page="competitions">Соревнования</button>
+        <button data-page="add">Добавить результат</button>
+    </nav>
+
+    <!-- ПРОФИЛЬ -->
+    <section class="page active-page" id="profile">
+
+        <section class="hero">
+            <div class="photo-placeholder">
+                <img src="profile.jpg" alt="Фото Рафаэля">
+            </div>
+
+            <div class="profile-info">
+                <p class="eyebrow">KYOKUSHIN ATHLETE</p>
+                <h1>Маркарян Рафаэль Каренович</h1>
+                <p class="style-name">Киокусинкай карате</p>
+
+                <div class="belt">
+                    Жёлтый пояс с зелёной полоской
+                </div>
+
+                <div class="athlete-tags">
+                    <span>5-й кю</span>
+                    <span>1-й юношеский разряд</span>
+                    <span>Средний вес</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <h2>СТАТИСТИКА <span>2024–2026</span></h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <strong>40</strong>
+                    <span>Схваток</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong>33</strong>
+                    <span>Победы</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong>7</strong>
+                    <span>Поражения</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong>82,5%</strong>
+                    <span>Побед</span>
+                </div>
+            </div>
+        </section>
+
+    </section>
+
+    <!-- ДОСТИЖЕНИЯ -->
+    <section class="page" id="achievements">
+
+        <h2>ДОСТИЖЕНИЯ</h2>
+
+        <h3>Дополнительные награды</h3>
+
+        <div class="detail-card">
+            <p>Лучший спортсмен 2024–2025 года</p>
+            <p>Грамота за лучшего спортсмена первенства «Юный воин», возраст 14–15 лет</p>
+            <p>Победитель номинации «Спортсмен года» среди мальчиков 12–13 лет</p>
+        </div>
+
+        <h3>Занятые места</h3>
+
+        <div class="detail-card results-card">
+
+            <p class="place-title gold">🥇 1-е место</p>
+
+            <p class="result gold-text">Калининград — Кубок «Акуниев Тим»</p>
+            <p class="result gold-text">Орёл — Первенство «Юный воин 1»</p>
+            <p class="result gold-text">Орёл — Первенство «Юный воин 2»</p>
+            <p class="result gold-text">Орёл — Первенство «Юный воин 4»</p>
+            <p class="result gold-text">Орёл — Первенство «Юный воин 5»</p>
+            <p class="result gold-text">Орёл — Первенство города Орла</p>
+            <p class="result gold-text">Соревнования Ставропольского края</p>
+            <p class="result gold-text">Навои, Узбекистан — Full Contact Champion Kids</p>
+            <p class="result gold-text">Орловская область — Первенство области по киокусинкай карате</p>
+            <p class="result gold-text">Минск, Беларусь — Кубок мужества</p>
+            <p class="result gold-text">Орёл</p>
+
+            <p class="place-title silver">🥈 2-е место</p>
+
+            <p class="result silver-text">Международный турнир «Кёкушин дружбы без границ»</p>
+            <p class="result silver-text">Гомель, Беларусь — Кубок Гомеля «Сакура над Сожем»</p>
+            <p class="result silver-text">Орёл — Школьная лига</p>
+            <p class="result silver-text">Орёл</p>
+            <p class="result silver-text">Орёл</p>
+            <p class="result silver-text">Орёл</p>
+            <p class="result silver-text">Орёл</p>
+            <p class="result silver-text">Орёл</p>
+
+            <p class="place-title bronze">🥉 3-е место</p>
+
+            <p class="result bronze-text">Весеннее первенство киокусинкай</p>
+            <p class="result bronze-text">Орёл — Осеннее первенство киокусинкай</p>
+            <p class="result bronze-text">Орёл</p>
+            <p class="result bronze-text">Орёл</p>
+            <p class="result bronze-text">Орёл</p>
+            <p class="result bronze-text">Орёл</p>
+
+        </div>
+
+        <h3>Завоёванные медали</h3>
+
+        <div class="stats-grid">
+            <div class="stat-card medal-gold">
+                <strong>14</strong>
+                <span>Золото</span>
+            </div>
+
+            <div class="stat-card medal-silver">
+                <strong>8</strong>
+                <span>Серебро</span>
+            </div>
+
+            <div class="stat-card medal-bronze">
+                <strong>6</strong>
+                <span>Бронза</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- СОРЕВНОВАНИЯ -->
+    <section class="page" id="competitions">
+
+        <h2>ПРЕДСТОЯЩИЕ СОРЕВНОВАНИЯ</h2>
+
+        <div class="detail-card">
+            <h3>Первенство города по киокусинкай карате</h3>
+            <p>Предстоящее соревнование</p>
+        </div>
+
+    </section>
+
+    <!-- ДОБАВЛЕНИЕ РЕЗУЛЬТАТА -->
+    <section class="page" id="add">
+
+        <h2>ДОБАВИТЬ РЕЗУЛЬТАТ</h2>
+
+        <div class="detail-card">
+
+            <label for="eventName">Название соревнования</label>
+            <input id="eventName" placeholder="Название соревнования">
+
+            <label for="eventPlace">Место проведения</label>
+            <input id="eventPlace" placeholder="Город или страна">
+
+            <label for="eventResult">Занятое место</label>
+
+            <select id="eventResult">
+                <option value="1-е место">1-е место</option>
+                <option value="2-е место">2-е место</option>
+                <option value="3-е место">3-е место</option>
+                <option value="Участие">Участие</option>
+            </select>
+
+            <button id="saveResult">Сохранить результат</button>
+
+            <div id="savedResults"></div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>KARATE PROFILE · 2026</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
