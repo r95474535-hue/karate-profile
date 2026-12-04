@@ -1,20 +1,15 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-    // Навигация между разделами
     const buttons = document.querySelectorAll(".navigation button");
     const pages = document.querySelectorAll(".page");
 
+    // Переключение разделов
     buttons.forEach((button) => {
         button.addEventListener("click", () => {
             const pageId = button.getAttribute("data-page");
 
-            pages.forEach((page) => {
-                page.classList.remove("active-page");
-            });
-
-            buttons.forEach((item) => {
-                item.classList.remove("active");
-            });
+            pages.forEach(page => page.classList.remove("active-page"));
+            buttons.forEach(item => item.classList.remove("active"));
 
             const target = document.getElementById(pageId);
 
@@ -25,42 +20,56 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Сохранение результатов
     const saveButton = document.getElementById("saveResult");
-    const resultsContainer = document.getElementById("savedResults");
+    const nameInput = document.getElementById("eventName");
+    const placeInput = document.getElementById("eventPlace");
+    const resultInput = document.getElementById("eventResult");
+    const achievementResults = document.getElementById("achievementResults");
 
     const STORAGE_KEY = "karateProfileResults";
 
     function getResults() {
         try {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            const results = saved ? JSON.parse(saved) : [];
-            return Array.isArray(results) ? results : [];
-        } catch (error) {
-            console.error("Ошибка чтения результатов:", error);
+            return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch {
             return [];
         }
     }
 
     function renderResults() {
-        const results = getResults();
-        resultsContainer.innerHTML = "";
+        achievementResults.innerHTML = "";
 
-        results.forEach((result) => {
+        const results = getResults();
+
+        results.forEach(result => {
             const item = document.createElement("p");
-            item.textContent = `${result.result}: ${result.name}, ${result.place}`;
-            resultsContainer.appendChild(item);
+
+            item.classList.add("result");
+
+            if (result.result === "1-е место") {
+                item.classList.add("gold-text");
+                item.textContent = "🥇 " + result.result + ": " + result.name + " — " + result.place;
+            } else if (result.result === "2-е место") {
+                item.classList.add("silver-text");
+                item.textContent = "🥈 " + result.result + ": " + result.name + " — " + result.place;
+            } else if (result.result === "3-е место") {
+                item.classList.add("bronze-text");
+                item.textContent = "🥉 " + result.result + ": " + result.name + " — " + result.place;
+            } else {
+                item.textContent = result.result + ": " + result.name + " — " + result.place;
+            }
+
+            achievementResults.appendChild(item);
         });
     }
 
-    if (saveButton && resultsContainer) {
-        // Показываем ранее сохранённые результаты
-        renderResults();
+    renderResults();
 
+    if (saveButton) {
         saveButton.addEventListener("click", () => {
-            const name = document.getElementById("eventName").value.trim();
-            const place = document.getElementById("eventPlace").value.trim();
-            const result = document.getElementById("eventResult").value;
+            const name = nameInput.value.trim();
+            const place = placeInput.value.trim();
+            const result = resultInput.value;
 
             if (!name || !place) {
                 alert("Заполни название и место проведения.");
@@ -69,26 +78,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const results = getResults();
 
-            results.push({
-                name: name,
-                place: place,
-                result: result
-            });
+            results.push({ name, place, result });
 
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(results));
-            } catch (error) {
-                alert("Не удалось сохранить результат в браузере.");
-                console.error(error);
+            } catch {
+                alert("Не удалось сохранить результат.");
                 return;
             }
 
             renderResults();
 
-            document.getElementById("eventName").value = "";
-            document.getElementById("eventPlace").value = "";
+            nameInput.value = "";
+            placeInput.value = "";
 
-            alert("Результат успешно сохранён!");
+            alert("Достижение добавлено!");
         });
     }
 });
