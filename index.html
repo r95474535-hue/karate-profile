@@ -1,743 +1,95 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
-  <title>DOJO PROFILE</title>
-
-  <style>
-    :root {
-      --bg: #090909;
-      --card: #171717;
-      --gold: #D4AF37;
-      --light-gold: #F2D675;
-      --white: #F5F5F5;
-      --muted: #999;
-      --border: #343027;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--white);
-      font-family: Arial, sans-serif;
-    }
-
-    header {
-      padding: 22px 18px;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-      background: #111;
-    }
-
-    header h1 {
-      margin: 0;
-      color: var(--gold);
-      letter-spacing: 4px;
-      font-size: 25px;
-    }
-
-    header p {
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing: 2px;
-      margin-bottom: 0;
-    }
-
-    main {
-      width: min(850px, 100%);
-      margin: auto;
-      padding: 22px 16px 50px;
-    }
-
-    h2 {
-      color: var(--light-gold);
-    }
-
-    .search {
-      width: 100%;
-      padding: 16px;
-      border: 1px solid var(--gold);
-      border-radius: 10px;
-      background: var(--card);
-      color: white;
-      font-size: 16px;
-      outline: none;
-      margin: 12px 0 20px;
-    }
-
-    .athlete-card {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      padding: 14px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 12px;
-      cursor: pointer;
-    }
-
-    .athlete-card:hover {
-      border-color: var(--gold);
-    }
-
-    .avatar {
-      width: 62px;
-      height: 62px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      background: #29251a;
-      border: 1px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      font-size: 21px;
-      font-weight: bold;
-      overflow: hidden;
-    }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .athlete-name {
-      font-weight: bold;
-      font-size: 17px;
-      margin-bottom: 6px;
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .arrow {
-      margin-left: auto;
-      color: var(--gold);
-      font-size: 22px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .back {
-      background: transparent;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      border-radius: 8px;
-      padding: 10px 15px;
-      cursor: pointer;
-      margin-bottom: 20px;
-    }
-
-    .profile-top {
-      display: flex;
-      gap: 18px;
-      align-items: center;
-      background: var(--card);
-      border: 1px solid var(--gold);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 20px;
-    }
-
-    .profile-top .avatar {
-      width: 100px;
-      height: 100px;
-      font-size: 30px;
-    }
-
-    .profile-top h2 {
-      margin: 0 0 8px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .tab {
-      padding: 10px 13px;
-      background: var(--card);
-      color: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .tab.active {
-      background: var(--gold);
-      color: #090909;
-      border-color: var(--gold);
-      font-weight: bold;
-    }
-
-    .info-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 17px;
-      margin-bottom: 12px;
-    }
-
-    .info-card strong {
-      color: var(--light-gold);
-    }
-
-    .info-card h3 {
-      color: var(--light-gold);
-      margin-top: 0;
-    }
-
-    .info-line {
-      margin: 12px 0;
-      line-height: 1.5;
-    }
-
-    .status {
-      color: var(--muted);
-      padding: 20px 5px;
-      text-align: center;
-    }
-
-    @media (max-width: 500px) {
-      .profile-top {
-        align-items: flex-start;
-      }
-
-      .profile-top .avatar {
-        width: 78px;
-        height: 78px;
-      }
-
-      .tab {
-        font-size: 12px;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101522">
+<title>KARATE PROFILE</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-  <header>
-    <h1>DOJO PROFILE</h1>
-    <p>SHINKYOKUSHIN KARATE DATABASE</p>
-  </header>
-
-  <main>
-    <section id="searchPage">
-      <h2>Спортсмены</h2>
-      <p class="muted">Найди спортсмена по имени или фамилии</p>
-
-      <input
-        id="searchInput"
-        class="search"
-        type="search"
-        placeholder="Введите имя или фамилию..."
-      >
-
-      <div id="athletesList">
-        <div class="status">Загрузка спортсменов...</div>
-      </div>
-    </section>
-
-    <section id="profilePage" class="hidden">
-      <button class="back" id="backButton">
-        ← К списку спортсменов
-      </button>
-
-      <div class="profile-top">
-        <div class="avatar" id="profileAvatar">DP</div>
-
-        <div>
-          <h2 id="profileName">Спортсмен</h2>
-          <div class="muted" id="profileSubtitle"></div>
-          <p class="muted" id="profileCoach"></p>
-        </div>
-      </div>
-
-      <div class="tabs">
-        <button class="tab active" data-tab="profile">Профиль</button>
-        <button class="tab" data-tab="competitions">Соревнования</button>
-        <button class="tab" data-tab="achievements">Достижения</button>
-        <button class="tab" data-tab="statistics">Статистика</button>
-        <button class="tab" data-tab="coach">Тренер и клуб</button>
-      </div>
-
-      <div id="tabContent"></div>
-    </section>
-  </main>
-
-  <script type="module">
-    import { createClient } from
-      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
-    // НАСТРОЙКИ SUPABASE
-    const SUPABASE_URL =
-      "https://xyicbfqbfxdbkbvhwxxy.supabase.co";
-
-    const SUPABASE_KEY =
-      "sb_publishable_16f9vhA8h08RTvCOxdquyA_xGYc6jKS";
-
-    const supabase = createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
-
-    // ЭЛЕМЕНТЫ СТРАНИЦЫ
-    const searchPage = document.getElementById("searchPage");
-    const profilePage = document.getElementById("profilePage");
-    const athletesList = document.getElementById("athletesList");
-    const searchInput = document.getElementById("searchInput");
-    const tabContent = document.getElementById("tabContent");
-
-    // ДАННЫЕ
-    let athletes = [];
-    let selectedAthlete = null;
-    let activeTab = "profile";
-    let results = [];
-    let achievements = [];
-
-    // БЕЗОПАСНОЕ ОТОБРАЖЕНИЕ ТЕКСТА
-    function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[char]);
-    }
-
-    // ИНИЦИАЛЫ СПОРТСМЕНА
-    function initials(athlete) {
-      return (
-        (athlete.first_name?.[0] || "") +
-        (athlete.last_name?.[0] || "")
-      ).toUpperCase() || "DP";
-    }
-
-    // ПРОВЕРКА ССЫЛКИ НА ФОТО
-    function safePhotoURL(value) {
-      try {
-        const url = new URL(value);
-
-        if (url.protocol === "https:" || url.protocol === "http:") {
-          return url.href;
-        }
-      } catch {
-        return "";
-      }
-
-      return "";
-    }
-
-    // АВАТАР
-    function avatarHTML(athlete) {
-      const name = initials(athlete);
-      const photo = safePhotoURL(athlete.photo_url);
-
-      if (photo) {
-        return `
-          <div class="avatar">
-            <img
-              src="${escapeHTML(photo)}"
-              alt="${escapeHTML(name)}"
-            >
-          </div>
-        `;
-      }
-
-      return `
-        <div class="avatar">${escapeHTML(name)}</div>
-      `;
-    }
-
-    // ЗАГРУЗКА СПИСКА СПОРТСМЕНОВ
-    async function loadAthletes() {
-      athletesList.innerHTML =
-        '<div class="status">Загружаем базу...</div>';
-
-      const { data, error } = await supabase
-        .from("athletes")
-        .select("*")
-        .order("last_name");
-
-      if (error) {
-        athletesList.innerHTML =
-          '<div class="status">Не удалось загрузить спортсменов. Проверь настройки Supabase.</div>';
-
-        console.error("Ошибка загрузки спортсменов:", error);
-        return;
-      }
-
-      athletes = data || [];
-      renderAthletes(athletes);
-    }
-
-    // ОТОБРАЖЕНИЕ СПИСКА
-    function renderAthletes(list) {
-      if (!list.length) {
-        athletesList.innerHTML =
-          '<div class="status">Спортсмены не найдены.</div>';
-        return;
-      }
-
-      athletesList.innerHTML = list.map((athlete, index) => `
-        <div class="athlete-card" data-index="${index}">
-          ${avatarHTML(athlete)}
-
-          <div>
-            <div class="athlete-name">
-              ${escapeHTML(athlete.first_name)}
-              ${escapeHTML(athlete.last_name)}
-            </div>
-
-            <div class="muted">
-              ${escapeHTML(athlete.country || "Страна не указана")}
-              ·
-              ${escapeHTML(athlete.club || "Клуб не указан")}
-            </div>
-          </div>
-
-          <div class="arrow">›</div>
-        </div>
-      `).join("");
-
-      athletesList.querySelectorAll(".athlete-card").forEach(card => {
-        card.addEventListener("click", () => {
-          const athlete = list[Number(card.dataset.index)];
-          openAthlete(athlete);
-        });
-      });
-    }
-
-    // ПОИСК
-    searchInput.addEventListener("input", () => {
-      const query = searchInput.value.trim().toLowerCase();
-
-      const filtered = athletes.filter(athlete => {
-        const fullName =
-          `${athlete.first_name || ""} ${athlete.last_name || ""}`
-            .toLowerCase();
-
-        return fullName.includes(query);
-      });
-
-      renderAthletes(filtered);
-    });
-
-    // ОТКРЫТИЕ ПРОФИЛЯ
-    async function openAthlete(athlete) {
-      selectedAthlete = athlete;
-      activeTab = "profile";
-
-      searchPage.classList.add("hidden");
-      profilePage.classList.remove("hidden");
-
-      document.getElementById("profileName").textContent =
-        `${athlete.first_name || ""} ${athlete.last_name || ""}`;
-
-      document.getElementById("profileSubtitle").textContent =
-        [athlete.country, athlete.belt]
-          .filter(Boolean)
-          .join(" · ");
-
-      document.getElementById("profileCoach").textContent =
-        athlete.coach
-          ? `Тренер: ${athlete.coach}`
-          : "Тренер не указан";
-
-      const avatar = document.getElementById("profileAvatar");
-      const photo = safePhotoURL(athlete.photo_url);
-
-      avatar.innerHTML = photo
-        ? `<img src="${escapeHTML(photo)}" alt="Фото спортсмена">`
-        : escapeHTML(initials(athlete));
-
-      tabContent.innerHTML =
-        '<div class="status">Загружаем информацию...</div>';
-
-      // ЗАГРУЗКА СОРЕВНОВАНИЙ И ДОСТИЖЕНИЙ
-      const [resultsResponse, achievementsResponse] =
-        await Promise.all([
-          supabase
-            .from("competition_results")
-            .select(`
-              id,
-              athlete_id,
-              competition_id,
-              category,
-              place,
-              competition:competitions (
-                name,
-                country,
-                city,
-                competition_date
-              )
-            `)
-            .eq("athlete_id", athlete.id),
-
-          supabase
-            .from("achievements")
-            .select("*")
-            .eq("athlete_id", athlete.id)
-        ]);
-
-      results = resultsResponse.data || [];
-      achievements = achievementsResponse.data || [];
-
-      if (resultsResponse.error) {
-        console.error(
-          "Ошибка загрузки соревнований:",
-          resultsResponse.error
-        );
-      }
-
-      if (achievementsResponse.error) {
-        console.error(
-          "Ошибка загрузки достижений:",
-          achievementsResponse.error
-        );
-      }
-
-      renderTab();
-    }
-
-    // ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
-    function renderTab() {
-      document.querySelectorAll(".tab").forEach(button => {
-        button.classList.toggle(
-          "active",
-          button.dataset.tab === activeTab
-        );
-      });
-
-      const a = selectedAthlete;
-
-      if (!a) return;
-
-      // ПРОФИЛЬ
-      if (activeTab === "profile") {
-        tabContent.innerHTML = `
-          <div class="info-card">
-            <h3>Личная информация</h3>
-
-            <div class="info-line">
-              <strong>Имя:</strong>
-              ${escapeHTML(a.first_name || "Не указано")}
-            </div>
-
-            <div class="info-line">
-              <strong>Фамилия:</strong>
-              ${escapeHTML(a.last_name || "Не указана")}
-            </div>
-
-            <div class="info-line">
-              <strong>Страна:</strong>
-              ${escapeHTML(a.country || "Не указана")}
-            </div>
-
-            <div class="info-line">
-              <strong>Дата рождения:</strong>
-              ${escapeHTML(a.birth_date || "Не указана")}
-            </div>
-
-            <div class="info-line">
-              <strong>Вес:</strong>
-              ${escapeHTML(a.weight ?? "Не указан")}
-            </div>
-
-            <div class="info-line">
-              <strong>Пояс:</strong>
-              ${escapeHTML(a.belt || "Не указан")}
-            </div>
-          </div>
-        `;
-      }
-
-      // СОРЕВНОВАНИЯ
-      if (activeTab === "competitions") {
-        tabContent.innerHTML = results.length
-          ? results.map(item => {
-              const competition = item.competition || {};
-
-              const place = Number(item.place);
-
-              const medal =
-                place === 1 ? "🥇" :
-                place === 2 ? "🥈" :
-                place === 3 ? "🥉" : "🏅";
-
-              return `
-                <div class="info-card">
-                  <h3>
-                    ${escapeHTML(
-                      competition.name ||
-                      "Название соревнования не найдено"
-                    )}
-                  </h3>
-
-                  <div class="info-line">
-                    ${medal}
-                    <strong>Место:</strong>
-                    ${escapeHTML(item.place ?? "Не указано")}
-                  </div>
-
-                  <div class="muted">
-                    ${escapeHTML(
-                      [
-                        competition.city,
-                        competition.country
-                      ].filter(Boolean).join(", ")
-                    )}
-                  </div>
-
-                  ${
-                    item.category
-                      ? `
-                        <div class="info-line">
-                          <strong>Категория:</strong>
-                          ${escapeHTML(item.category)}
-                        </div>
-                      `
-                      : ""
-                  }
-
-                  ${
-                    competition.competition_date
-                      ? `
-                        <div class="muted">
-                          ${escapeHTML(competition.competition_date)}
-                        </div>
-                      `
-                      : ""
-                  }
-                </div>
-              `;
-            }).join("")
-          : '<div class="status">История соревнований пока пуста.</div>';
-      }
-
-      // ДОСТИЖЕНИЯ
-      if (activeTab === "achievements") {
-        tabContent.innerHTML = achievements.length
-          ? achievements.map(item => `
-              <div class="info-card">
-                <h3>${escapeHTML(item.title || "Достижение")}</h3>
-
-                <p>
-                  ${escapeHTML(item.description || "")}
-                </p>
-
-                <div class="muted">
-                  ${escapeHTML(item.achievement_date || "")}
-                </div>
-              </div>
-            `).join("")
-          : '<div class="status">Достижения пока не добавлены.</div>';
-      }
-
-      // СТАТИСТИКА
-      if (activeTab === "statistics") {
-        const places = results
-          .map(item => Number(item.place))
-          .filter(Number.isFinite);
-
-        const wins = places.filter(place => place === 1).length;
-        const second = places.filter(place => place === 2).length;
-        const third = places.filter(place => place === 3).length;
-
-        tabContent.innerHTML = `
-          <div class="info-card">
-            <h3>Статистика спортсмена</h3>
-            <p class="muted">Сезон 2025–2026</p>
-
-            <div class="info-line">
-              <strong>Выступлений:</strong>
-              ${results.length}
-            </div>
-
-            <div class="info-line">
-              <strong>1 место:</strong>
-              ${wins}
-            </div>
-
-            <div class="info-line">
-              <strong>2 место:</strong>
-              ${second}
-            </div>
-
-            <div class="info-line">
-              <strong>3 место:</strong>
-              ${third}
-            </div>
-
-            <div class="info-line">
-              <strong>Достижений:</strong>
-              ${achievements.length}
-            </div>
-          </div>
-        `;
-      }
-
-      // ТРЕНЕР И КЛУБ
-      if (activeTab === "coach") {
-        tabContent.innerHTML = `
-          <div class="info-card">
-            <h3>Тренер и клуб</h3>
-
-            <div class="info-line">
-              <strong>Тренер:</strong>
-              ${escapeHTML(a.coach || "Не указан")}
-            </div>
-
-            <div class="info-line">
-              <strong>Клуб:</strong>
-              ${escapeHTML(a.club || "Не указан")}
-            </div>
-
-            <div class="info-line">
-              <strong>Страна:</strong>
-              ${escapeHTML(a.country || "Не указана")}
-            </div>
-          </div>
-        `;
-      }
-    }
-
-    // ОБРАБОТЧИКИ ВКЛАДОК
-    document.querySelectorAll(".tab").forEach(button => {
-      button.addEventListener("click", () => {
-        activeTab = button.dataset.tab;
-        renderTab();
-      });
-    });
-
-    // ВОЗВРАТ К СПИСКУ
-    document.getElementById("backButton").addEventListener("click", () => {
-      profilePage.classList.add("hidden");
-      searchPage.classList.remove("hidden");
-
-      selectedAthlete = null;
-      results = [];
-      achievements = [];
-    });
-
-    // ЗАПУСК
-    loadAthletes();
-  </script>
+<header class="top">
+  <div class="brand"><span class="mark">🥋</span><div><b>KARATE PROFILE</b><small>ЛИЧНОЕ СПОРТИВНОЕ ПОРТФОЛИО</small></div></div>
+  <span class="period">2024–2026</span>
+</header>
+<main>
+  <section class="hero panel">
+    <div>
+      <p class="eyebrow">ПРОФИЛЬ СПОРТСМЕНА</p>
+      <h1>Маркарян Рафаэль<br>Караенович</h1>
+      <div class="tags"><span>5-й кю</span><span>1-й юношеский разряд</span><span>Киокусинкай карате</span></div>
+    </div>
+    <div class="avatar">🥋</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><p class="eyebrow">РЕЗУЛЬТАТЫ</p><h2>Моя статистика</h2></div><span class="muted">2024–2026</span></div>
+    <div class="stats">
+      <article class="stat"><strong>40</strong><span>Всего схваток</span></article>
+      <article class="stat"><strong class="green">33</strong><span>Выиграно</span></article>
+      <article class="stat"><strong class="red">7</strong><span>Проиграно</span></article>
+      <article class="stat"><strong>82,5%</strong><span>Процент побед</span></article>
+    </div>
+    <p class="note">Количество отдельных боёв пока не указано. Оно будет добавлено отдельно от схваток.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><p class="eyebrow">НАГРАДЫ</p><h2>Мои медали</h2></div></div>
+    <div class="medals">
+      <div class="medal gold"><span>🥇</span><b id="goldCount">14</b><small>Золото</small></div>
+      <div class="medal silver"><span>🥈</span><b id="silverCount">8</b><small>Серебро</small></div>
+      <div class="medal bronze"><span>🥉</span><b id="bronzeCount">6</b><small>Бронза</small></div>
+    </div>
+    <p class="note">Всего призовых мест: <b>28</b>. Грамоты и специальные номинации считаются отдельно.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><p class="eyebrow">ТУРНИРЫ</p><h2>История соревнований</h2></div></div>
+    <div class="filters" role="group" aria-label="Фильтр по медалям">
+      <button class="filter active" data-filter="all">Все</button>
+      <button class="filter" data-filter="gold">🥇 Золото</button>
+      <button class="filter" data-filter="silver">🥈 Серебро</button>
+      <button class="filter" data-filter="bronze">🥉 Бронза</button>
+    </div>
+    <div id="competitionList" class="competition-list"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><p class="eyebrow">ГЕОГРАФИЯ</p><h2>Где я завоёвывал медали</h2></div></div>
+    <div id="places" class="places"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><p class="eyebrow">СЛЕДУЮЩИЙ СТАРТ</p><h2>Предстоящие соревнования</h2></div><span class="live-dot">В планах</span></div>
+    <article class="upcoming panel">
+      <div class="upcoming-icon">🏆</div>
+      <div><h3>Первенство города по киокусинкай карате</h3><p>Дата пока не указана</p></div>
+    </article>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><p class="eyebrow">ПРИЗНАНИЕ</p><h2>Дополнительные награды</h2></div></div>
+    <div class="honors">
+      <article>🏅 <span>Лучший спортсмен 2024–2025 года</span></article>
+      <article>📜 <span>Грамота за лучшего спортсмена первенства «Юный воин», 14–15 лет</span></article>
+      <article>🏆 <span>Победитель номинации «Спортсмен года» среди мальчиков 12–13 лет</span></article>
+    </div>
+  </section>
+
+  <section class="section add-section">
+    <div class="section-head"><div><p class="eyebrow">ОБНОВЛЕНИЕ ПРОФИЛЯ</p><h2>Добавить результат</h2></div></div>
+    <form id="addForm" class="panel form">
+      <label>Где проходили соревнования<input id="placeInput" placeholder="Например, Орёл" required></label>
+      <label>Название соревнования<input id="nameInput" placeholder="Название турнира" required></label>
+      <label>Занятое место<select id="medalInput"><option value="gold">1-е место · Золото</option><option value="silver">2-е место · Серебро</option><option value="bronze">3-е место · Бронза</option></select></label>
+      <button class="primary" type="submit">Добавить в историю</button>
+      <p class="note">Новые записи сохраняются в браузере на этом устройстве.</p>
+    </form>
+  </section>
+  <footer>Личное спортивное портфолио · KARATE PROFILE</footer>
+</main>
+<dialog id="detailDialog"><button class="close" id="closeDialog" aria-label="Закрыть">×</button><div id="detailContent"></div></dialog>
+<script src="app.js"></script>
 </body>
 </html>
